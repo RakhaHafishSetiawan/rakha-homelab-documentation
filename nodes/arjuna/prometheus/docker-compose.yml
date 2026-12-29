@@ -1,0 +1,29 @@
+# Arjuna — Prometheus
+# Scrapes node exporter on all three nodes and stores time-series metrics.
+#
+# Target addresses in prometheus.yml are placeholders (10.0.0.x); replace them
+# locally with real cluster addresses. Never commit real IPs.
+#
+# Image tags are placeholders. Set them in .env from .env.example.
+#
+# Usage:
+#   cp .env.example .env    # then fill in placeholders
+#   docker compose up -d
+
+name: arjuna-prometheus
+
+services:
+  prometheus:
+    image: ${PROMETHEUS_IMAGE:?Set PROMETHEUS_IMAGE in .env}
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    restart: unless-stopped
+
+volumes:
+  prometheus-data:

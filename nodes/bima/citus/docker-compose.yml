@@ -1,0 +1,166 @@
+# Bima — Citus
+# Two PostgreSQL + Citus clusters on Bima:
+#   - Data warehouse: 1 coordinator + 3 workers
+#   - Data mart:       1 master + 3 workers
+#
+# Both clusters run on this single Bima machine. This simulates distribution;
+# it does not provide hardware fault tolerance.
+#
+# Image tags are placeholders. Set them in .env from .env.example.
+#
+# Usage:
+#   cp .env.example .env    # then fill in placeholders
+#   docker compose up -d
+
+name: bima-citus
+
+services:
+  # ---- Data warehouse: 1 coordinator + 3 workers ----
+
+  dw-coordinator:
+    image: ${CITUS_IMAGE:?Set CITUS_IMAGE in .env}
+    environment:
+      POSTGRES_USER: ${DW_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${DW_POSTGRES_PASSWORD}
+      POSTGRES_DB: ${DW_POSTGRES_DB}
+    volumes:
+      - dw-coordinator-data:/var/lib/postgresql/data
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DW_POSTGRES_USER} -d ${DW_POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  dw-worker-1:
+    image: ${CITUS_IMAGE:?Set CITUS_IMAGE in .env}
+    environment:
+      POSTGRES_USER: ${DW_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${DW_POSTGRES_PASSWORD}
+      POSTGRES_DB: ${DW_POSTGRES_DB}
+    volumes:
+      - dw-worker-1-data:/var/lib/postgresql/data
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DW_POSTGRES_USER} -d ${DW_POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  dw-worker-2:
+    image: ${CITUS_IMAGE:?Set CITUS_IMAGE in .env}
+    environment:
+      POSTGRES_USER: ${DW_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${DW_POSTGRES_PASSWORD}
+      POSTGRES_DB: ${DW_POSTGRES_DB}
+    volumes:
+      - dw-worker-2-data:/var/lib/postgresql/data
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DW_POSTGRES_USER} -d ${DW_POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  dw-worker-3:
+    image: ${CITUS_IMAGE:?Set CITUS_IMAGE in .env}
+    environment:
+      POSTGRES_USER: ${DW_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${DW_POSTGRES_PASSWORD}
+      POSTGRES_DB: ${DW_POSTGRES_DB}
+    volumes:
+      - dw-worker-3-data:/var/lib/postgresql/data
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DW_POSTGRES_USER} -d ${DW_POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ---- Data mart: 1 master + 3 workers ----
+
+  dm-master:
+    image: ${CITUS_IMAGE:?Set CITUS_IMAGE in .env}
+    environment:
+      POSTGRES_USER: ${DM_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${DM_POSTGRES_PASSWORD}
+      POSTGRES_DB: ${DM_POSTGRES_DB}
+    volumes:
+      - dm-master-data:/var/lib/postgresql/data
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DM_POSTGRES_USER} -d ${DM_POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  dm-worker-1:
+    image: ${CITUS_IMAGE:?Set CITUS_IMAGE in .env}
+    environment:
+      POSTGRES_USER: ${DM_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${DM_POSTGRES_PASSWORD}
+      POSTGRES_DB: ${DM_POSTGRES_DB}
+    volumes:
+      - dm-worker-1-data:/var/lib/postgresql/data
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DM_POSTGRES_USER} -d ${DM_POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  dm-worker-2:
+    image: ${CITUS_IMAGE:?Set CITUS_IMAGE in .env}
+    environment:
+      POSTGRES_USER: ${DM_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${DM_POSTGRES_PASSWORD}
+      POSTGRES_DB: ${DM_POSTGRES_DB}
+    volumes:
+      - dm-worker-2-data:/var/lib/postgresql/data
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DM_POSTGRES_USER} -d ${DM_POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  dm-worker-3:
+    image: ${CITUS_IMAGE:?Set CITUS_IMAGE in .env}
+    environment:
+      POSTGRES_USER: ${DM_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${DM_POSTGRES_PASSWORD}
+      POSTGRES_DB: ${DM_POSTGRES_DB}
+    volumes:
+      - dm-worker-3-data:/var/lib/postgresql/data
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DM_POSTGRES_USER} -d ${DM_POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  dw-coordinator-data:
+  dw-worker-1-data:
+  dw-worker-2-data:
+  dw-worker-3-data:
+  dm-master-data:
+  dm-worker-1-data:
+  dm-worker-2-data:
+  dm-worker-3-data:

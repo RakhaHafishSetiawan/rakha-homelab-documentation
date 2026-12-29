@@ -1,0 +1,33 @@
+# Yudhistira — n8n
+# Low-code workflow automation, separated from the Airflow stack.
+#
+# n8n runs scheduled jobs that move data from PostgreSQL (Bima) to MinIO (Bima).
+# Connection credentials and the warehouse/MinIO wiring are intentionally
+# not embedded here. Never commit real credentials.
+#
+# Image tags are placeholders. Set them in .env from .env.example.
+#
+# Usage:
+#   cp .env.example .env    # then fill in placeholders
+#   docker compose up -d
+
+name: yudhistira-n8n
+
+services:
+  n8n:
+    image: ${N8N_IMAGE:?Set N8N_IMAGE in .env}
+    environment:
+      N8N_HOST: ${N8N_HOST}
+      N8N_PORT: "5678"
+      N8N_PROTOCOL: ${N8N_PROTOCOL:-http}
+      WEBHOOK_URL: ${N8N_WEBHOOK_URL}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      GENERIC_TIMEZONE: ${GENERIC_TIMEZONE}
+    volumes:
+      - n8n-data:/home/node/.n8n
+    ports:
+      - "127.0.0.1:${N8N_HTTP_PORT:-5678}:5678"
+    restart: unless-stopped
+
+volumes:
+  n8n-data:

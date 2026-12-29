@@ -1,0 +1,20 @@
+# Prometheus scrape configuration.
+# Placeholder targets only (10.0.0.x). Replace locally with the real addresses
+# of each node's node exporter; never commit real IPs or hostnames.
+
+global:
+  # Scrape interval placeholder; adjust locally.
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: node-exporter
+    static_configs:
+      - targets: ["10.0.0.11:9100"]
+        labels:
+          node: yudhistira
+      - targets: ["10.0.0.12:9100"]
+        labels:
+          node: bima
+      - targets: ["10.0.0.13:9100"]
+        labels:
+          node: arjuna

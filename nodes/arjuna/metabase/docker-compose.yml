@@ -1,0 +1,27 @@
+# Arjuna — Metabase
+# Business intelligence and dashboards for the data warehouse.
+# Grafana is kept for infrastructure observability (Prometheus); Metabase is
+# where users explore warehouse data and build analytics dashboards.
+#
+# The warehouse connection credentials and any site URL are intentionally
+# not embedded here. Never commit real credentials or URLs.
+#
+# Image tags are placeholders. Set them in .env from .env.example.
+#
+# Usage:
+#   cp .env.example .env    # then fill in placeholders
+#   docker compose up -d
+
+name: arjuna-metabase
+
+services:
+  metabase:
+    image: ${METABASE_IMAGE:?Set METABASE_IMAGE in .env}
+    volumes:
+      - metabase-data:/metabase-data
+    ports:
+      - "127.0.0.1:${METABASE_HTTP_PORT:-3001}:3000"
+    restart: unless-stopped
+
+volumes:
+  metabase-data:

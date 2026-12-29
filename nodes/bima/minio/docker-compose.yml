@@ -1,0 +1,36 @@
+# Bima — MinIO
+# S3-compatible object storage: archive target for n8n and analytics backup
+# target for the Citus data mart (JSON files).
+#
+# Web/API ports are internal only here; network binding and firewall exposure
+# are set locally.
+#
+# Image tags are placeholders. Set them in .env from .env.example.
+#
+# Usage:
+#   cp .env.example .env    # then fill in placeholders
+#   docker compose up -d
+
+name: bima-minio
+
+services:
+  minio:
+    image: ${MINIO_IMAGE:?Set MINIO_IMAGE in .env}
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes:
+      - minio-data:/data
+    expose:
+      - "9000"
+      - "9001"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  minio-data:

@@ -1,0 +1,35 @@
+# Environment files (only .env.example is committed)
+.env
+.env.*
+!.env.example
+
+# Keys, certificates, and VPN configs
+*.key
+*.pem
+*.crt
+wg*.conf
+*.ovpn
+
+# Local data volumes
+logs/
+data/
+volumes/
+postgres-data/
+minio-data/
+prometheus-data/
+grafana-data/
+redis-data/
+
+# Local source material at repo root (not part of the published docs)
+/*.pdf
+/*.png
+PLAN.md
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+__pycache__/
+*.pyc

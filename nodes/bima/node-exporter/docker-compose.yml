@@ -1,0 +1,18 @@
+# Bima — node exporter
+# Host-level hardware/system metrics for Prometheus on Arjuna.
+# Network bind address is a placeholder; set it to the VPN interface locally.
+# Confirm bind address and firewall pattern locally (do not commit real IPs).
+
+name: bima-node-exporter
+
+services:
+  node-exporter:
+    image: ${NODE_EXPORTER_IMAGE:?Set NODE_EXPORTER_IMAGE in .env}
+    command:
+      - --path.rootfs=/host
+    pid: host
+    volumes:
+      - /:/host:ro,rslave
+    ports:
+      - "${METRICS_BIND_ADDRESS:-127.0.0.1}:${NODE_EXPORTER_PORT:-9100}:9100"
+    restart: unless-stopped
