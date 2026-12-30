@@ -6,7 +6,18 @@ A three-node homelab that simulates an enterprise data platform on compact Lenov
 
 ## What this demonstrates
 
-Data architecture, data infrastructure, ETL development, DevOps, workflow automation, and network security.
+- **Data architecture:** Designed and simulated an enterprise-style data platform split across orchestration, storage, and visibility nodes, with a Citus warehouse and data mart plus MinIO object storage.
+- **Data infrastructure:** Built the cluster on three Ubuntu Server machines with Docker, giving every service its own Compose stack and environment template.
+- **ETL development:** Implemented Airflow DAGs that scrape public websites with `requests` and BeautifulSoup, transform the data with pandas, and load it into PostgreSQL.
+- **Workflow automation:** Automated scheduled PostgreSQL-to-MinIO archiving with n8n, alongside JSON backup from the Citus data mart.
+- **Agent orchestration:** Built a custom Prometheus MCP server that exposes PromQL queries, targets, metrics, and alerts to Claude for agent-assisted monitoring and reporting.
+- **DevOps:** Containerized each service as deployable infrastructure with per-service Compose files, environment templates, and setup documentation.
+- **Networking:** Designed a layered access path from the internet through the router, WireGuard VPN, firewall appliance, and host-level `ufw` to each node.
+- **Security:** Applied defense in depth across the network, kept credentials and real addresses out of the public repo, redacted screenshots, and added a security policy.
+- **Observability:** Collected host metrics from `node exporter` instances on all three nodes with Prometheus and visualized them in Grafana.
+- **Analytics and BI:** Connected Metabase to PostgreSQL for analytics and business dashboards, including the gold price dashboard.
+- **Distributed SQL:** Simulated sharded PostgreSQL workloads with two Citus clusters: a data warehouse (coordinator + 3 workers) and a data mart (master + 3 workers).
+- **Technical documentation:** Consolidated hardware, network, node, flow, and deployment details into one architecture reference with sanitized screenshots.
 
 ## The cluster
 
@@ -36,15 +47,11 @@ Claude reading Prometheus metrics through the custom MCP while the Grafana obser
 
 ![Claude and Grafana cluster statistics side by side](docs/assets/grafana-claude-observability.png)
 
-## Compose files
+## Infrastructure and documentation
 
-This repository contains deployable infrastructure for every service, listed in [Deployable infrastructure](docs/architecture.md#deployable-infrastructure). Each service has its own folder under `nodes/` with a `docker-compose.yml` and `.env.example`. Copy `.env.example` to `.env`, fill in the placeholders, and run `docker compose up -d`.
+This repository contains deployable infrastructure for every service. Each service has its own folder under `nodes/` with a `docker-compose.yml` and `.env.example`; copy `.env.example` to `.env`, fill in the placeholders, and run `docker compose up -d`. See [Deployable infrastructure](docs/architecture.md#deployable-infrastructure) for the full stack list.
 
-Image versions, credentials, secrets, and network binding are placeholders on purpose. Real values are left out of this repo.
-
-## Documentation
-
-- [Architecture](docs/architecture.md) — overview, hardware, network, nodes, data flows, and limitations.
+The [architecture documentation](docs/architecture.md) covers the overview, hardware, network, nodes, data flows, deployment layout, and limitations. Image versions, credentials, secrets, and network binding are placeholders on purpose; real values are left out of this repo.
 
 ## Honest limitations
 
