@@ -1,0 +1,24 @@
+# Arjuna — Prometheus MCP
+# Custom MCP server that exposes Prometheus queries to Claude.
+#
+# The server speaks MCP over stdio by default, so it is meant to be launched
+# or attached to by an MCP client rather than published on a port.
+#
+# Set PROMETHEUS_ADDRESS to a Prometheus endpoint reachable from the container
+# (for example, the host gateway or a shared Docker network). Never commit real
+# addresses. Credentials are intentionally not embedded here.
+#
+# Usage:
+#   cp .env.example .env    # then fill in placeholders
+#   docker compose up -d --build
+
+name: arjuna-prometheus-mcp
+
+services:
+  prometheus-mcp:
+    build: .
+    environment:
+      PROMETHEUS_ADDRESS: ${PROMETHEUS_ADDRESS}
+      PROMETHEUS_PORT: ${PROMETHEUS_PORT}
+    stdin_open: true
+    restart: "no"
