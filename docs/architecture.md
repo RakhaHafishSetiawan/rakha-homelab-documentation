@@ -91,7 +91,7 @@ flowchart LR
     end
 ```
 
-StarRocks (an OLAP engine) and pgvector (vector search for AI embeddings) came from earlier projects. They are still installed on Bima and listed for context, but they are not wired into the current flows.
+StarRocks (an OLAP engine) came from an earlier project and is still installed on Bima for context. The pgvector work lives in the separate [private-rag-chatbot](https://github.com/RakhaHafishSetiawan/private-rag-chatbot) project, which pairs pgvector with Ollama for a private RAG chatbot. Neither is wired into the current homelab flows.
 
 ### Arjuna — Visibility
 
@@ -171,4 +171,4 @@ Image versions, credentials, secrets, and network binding are placeholders on pu
 
 ## Limitations
 
-This is a homelab, not a production platform. Both Citus clusters live on the same physical machine (Bima), so they simulate distribution but do not provide high availability. StarRocks and pgvector are past projects kept in the stack for context; they are not part of the current flows.
+This is a homelab, not a production platform. Both Citus clusters live on the same physical machine (Bima), so they simulate distribution but do not provide high availability. StarRocks is a past project kept in the stack for context, and the pgvector work lives in [private-rag-chatbot](https://github.com/RakhaHafishSetiawan/private-rag-chatbot) (pgvector + Ollama); neither is part of the current flows.

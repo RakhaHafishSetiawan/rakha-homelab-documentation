@@ -24,7 +24,7 @@ A three-node homelab that simulates an enterprise data platform on compact Lenov
 | Node | Role | What runs there |
 |---|---|---|
 | **Yudhistira** | Orchestrator | Apache Airflow, PostgreSQL (Airflow metadata), Redis, n8n |
-| **Bima** | Storage | MinIO, PostgreSQL + Citus data warehouse, PostgreSQL + Citus data mart (StarRocks and pgvector are from past projects) |
+| **Bima** | Storage | MinIO, PostgreSQL + Citus data warehouse, PostgreSQL + Citus data mart (StarRocks is a past project; pgvector is used by [private-rag-chatbot](https://github.com/RakhaHafishSetiawan/private-rag-chatbot)) |
 | **Arjuna** | Visibility | Prometheus, Grafana (observability), Metabase (data analytics and dashboards), Prometheus MCP, node exporter |
 
 For hardware specs, network layers, architecture diagrams, and how data moves between nodes, see the [architecture documentation](docs/architecture.md).
@@ -55,7 +55,7 @@ The [architecture documentation](docs/architecture.md) covers the overview, hard
 
 ## Honest limitations
 
-This is a homelab, not a production platform. Both Citus clusters live on the same physical machine (Bima), so they simulate distribution but do not provide high availability. StarRocks and pgvector are past projects kept in the stack for context; they are not part of the current flows.
+This is a homelab, not a production platform. Both Citus clusters live on the same physical machine (Bima), so they simulate distribution but do not provide high availability. StarRocks is a past project kept in the stack for context, and the pgvector work lives in [private-rag-chatbot](https://github.com/RakhaHafishSetiawan/private-rag-chatbot), a private RAG chatbot that pairs pgvector with Ollama; neither is part of the current flows.
 
 ## Author
 
