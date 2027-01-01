@@ -9,6 +9,8 @@
 # Image tags are placeholders. Set them in .env from .env.example.
 #
 # Usage:
+#   ./deploy.sh             # creates .env if needed, starts stack, registers workers
+# Or manually:
 #   cp .env.example .env    # then fill in placeholders
 #   docker compose up -d
 
@@ -25,6 +27,8 @@ services:
       POSTGRES_DB: ${DW_POSTGRES_DB}
     volumes:
       - dw-coordinator-data:/var/lib/postgresql/data
+    ports:
+      - "${CITUS_BIND_ADDRESS:-127.0.0.1}:${DW_POSTGRES_PORT:-5432}:5432"
     expose:
       - "5432"
     healthcheck:
@@ -95,6 +99,8 @@ services:
       POSTGRES_DB: ${DM_POSTGRES_DB}
     volumes:
       - dm-master-data:/var/lib/postgresql/data
+    ports:
+      - "${CITUS_BIND_ADDRESS:-127.0.0.1}:${DM_POSTGRES_PORT:-5433}:5432"
     expose:
       - "5432"
     healthcheck:

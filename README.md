@@ -47,11 +47,15 @@ Claude reading Prometheus metrics through the custom MCP while the Grafana obser
 
 ![Claude and Grafana cluster statistics side by side](docs/assets/grafana-claude-observability.png)
 
-## Infrastructure and documentation
+## Quick start
 
-This repository contains deployable infrastructure for every service. Each service has its own folder under `nodes/` with a `docker-compose.yml` and `.env.example`; copy `.env.example` to `.env`, fill in the placeholders, and run `docker compose up -d`. See [Deployable infrastructure](docs/architecture.md#deployable-infrastructure) for the full stack list.
+1. Pick a stack under `nodes/<node>/<service>/`.
+2. Copy `.env.example` to `.env` and fill in the placeholders.
+3. Run `docker compose up -d`.
 
-The [architecture documentation](docs/architecture.md) covers the overview, hardware, network, nodes, data flows, deployment layout, and limitations. Image versions, credentials, secrets, and network binding are placeholders on purpose; real values are left out of this repo.
+For the Citus clusters, just run `./deploy.sh` in `nodes/bima/citus/`; it creates `.env`, starts the stack, and registers every worker automatically.
+
+This repository contains deployable infrastructure for every service, listed under [Deployable infrastructure](docs/architecture.md#deployable-infrastructure). The [architecture documentation](docs/architecture.md) covers hardware, network, nodes, data flows, and limitations. Image versions, credentials, secrets, and network binding are placeholders on purpose; real values are left out of this repo.
 
 ## Honest limitations
 

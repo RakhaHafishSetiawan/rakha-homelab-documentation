@@ -75,7 +75,9 @@ Bima is where the data lives. Its compose folders live under `nodes/bima/`.
 | PostgreSQL + Citus (data mart) | 1 master + 3 workers |
 | node exporter | Host metrics for Prometheus |
 
-The data warehouse and data mart are separate PostgreSQL + Citus clusters in `nodes/bima/citus/`. Each head node receives queries and distributes them across three workers that hold shards.
+The data warehouse and data mart are separate PostgreSQL + Citus clusters in `nodes/bima/citus/`. Each head node receives queries and distributes them across three workers that hold shards. The coordinator is published on host port `5432` (`DW_POSTGRES_PORT`) and the data mart master on `5433` (`DM_POSTGRES_PORT`), both bound to `127.0.0.1` by default via `CITUS_BIND_ADDRESS`; workers remain internal on port `5432`.
+
+Run `nodes/bima/citus/deploy.sh` to create `.env` if missing, start the stack, wait for all eight containers to become healthy, and register each worker with its coordinator or master automatically. The script is idempotent, so re-running it skips workers that are already registered.
 
 ```mermaid
 flowchart LR
@@ -165,7 +167,7 @@ This repository contains deployable infrastructure: a Docker Compose stack and e
 
 ## Deployment layout
 
-Every service has its own folder under `nodes/` with a `docker-compose.yml` and `.env.example`. Copy `.env.example` to `.env`, fill in the placeholders, and run `docker compose up -d`.
+Every service has its own folder under `nodes/` with a `docker-compose.yml` and `.env.example`. Copy `.env.example` to `.env`, fill in the placeholders, and run `docker compose up -d`. The Citus stack also includes `nodes/bima/citus/deploy.sh` for one-command setup, including automatic worker registration.
 
 Image versions, credentials, secrets, and network binding are placeholders on purpose. Real values are left out of this repo.
 
